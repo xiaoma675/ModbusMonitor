@@ -1,0 +1,271 @@
+﻿<Window x:Class="ModbusMonitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ScottPlot="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
+        xmlns:local="clr-namespace:ModbusMonitor.Controls"
+        Title="工业监控系统" Width="1360" Height="820"
+        MinWidth="1180" MinHeight="720"
+        Background="{StaticResource WindowBg}"
+        WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="26"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部栏 -->
+        <Border Grid.Row="0" Background="#102030"
+                BorderBrush="{StaticResource CardBorder}"
+                BorderThickness="0,0,0,1" Padding="12,0">
+            <DockPanel VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                    <TextBlock Text="工业监控系统" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding ClockText}" Foreground="{StaticResource TextSecondary}"
+                               FontSize="12" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <Button Content="开始监控" Background="#10C46B" Foreground="White"
+                            BorderThickness="0" Padding="14,5" Margin="8,0,0,0"
+                            Command="{Binding StartCommand}"/>
+                    <Button Content="停止监控" Background="#E5484D" Foreground="White"
+                            BorderThickness="0" Padding="14,5" Margin="8,0,0,0"
+                            Command="{Binding StopCommand}"/>
+                    <Button Content="导出数据" Background="#1E78D6" Foreground="White"
+                            BorderThickness="0" Padding="14,5" Margin="8,0,0,0"
+                            Command="{Binding ExportCommand}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- 主体三列 -->
+        <Grid Grid.Row="1" Margin="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="280"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左列 -->
+            <Grid Grid.Column="0" Margin="0,0,8,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="140"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- 设备状态 -->
+                <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,8">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="设备状态" Style="{StaticResource CardTitle}"/>
+                        <ListBox ItemsSource="{Binding Devices}" Background="Transparent" BorderThickness="0"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                    VirtualizingPanel.IsVirtualizing="True"
+                    VirtualizingStackPanel.VirtualizationMode="Recycling">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="18"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Ellipse Grid.Column="0" Width="8" Height="8"
+                                                 Fill="{Binding StateBrush}" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding StateText}"
+                                                   Foreground="{StaticResource TextSecondary}"
+                                                   FontSize="12" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+
+                <!-- 实时数据 -->
+                <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,8">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="实时数据" Style="{StaticResource CardTitle}"/>
+                        <ItemsControl ItemsSource="{Binding RealtimeItems}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="90"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Label}"
+                                                   Foreground="{StaticResource TextSecondary}" FontSize="12"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding DisplayValue}"
+                                                   Foreground="#00D4FF" FontFamily="Consolas" FontSize="12"
+                                                   HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DockPanel>
+                </Border>
+
+                <!-- 告警信息 -->
+                <Border Grid.Row="2" Style="{StaticResource Card}">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="告警信息" Style="{StaticResource CardTitle}"/>
+                        <ListBox ItemsSource="{Binding Alarms}" Background="Transparent" BorderThickness="0"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,4">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="6" Height="6" Fill="{Binding SeverityBrush}"
+                                                     VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                            <TextBlock Text="{Binding Message}" FontSize="12"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding TimeText}"
+                                                   Foreground="{StaticResource TextSecondary}"
+                                                   FontSize="11" Margin="12,1,0,0"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <!-- 中间 2x2 -->
+            <UniformGrid Grid.Column="1" Columns="2" Rows="2">
+                <Border Style="{StaticResource Card}" Margin="0,0,8,8">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="温度趋势" Style="{StaticResource CardTitle}"/>
+                        <ScottPlot:WpfPlot x:Name="TempPlot"/>
+                    </DockPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="压力趋势" Style="{StaticResource CardTitle}"/>
+                        <ScottPlot:WpfPlot x:Name="PressurePlot"/>
+                    </DockPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,8,0">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="流量趋势" Style="{StaticResource CardTitle}"/>
+                        <ScottPlot:WpfPlot x:Name="FlowPlot"/>
+                    </DockPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="功率分布" Style="{StaticResource CardTitle}"/>
+                        <local:DonutChart x:Name="PowerDonut" Height="240"/>
+                    </DockPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- 右列 -->
+            <Grid Grid.Column="2" Margin="8,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- 系统信息 -->
+                <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,8">
+                    <StackPanel>
+                        <TextBlock Text="系统信息" Style="{StaticResource CardTitle}"/>
+                        <Grid Margin="0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="76"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="CPU使用率:" Foreground="{StaticResource TextSecondary}" FontSize="12"/>
+                            <ProgressBar Grid.Column="1" Minimum="0" Maximum="100"
+                                         Value="{Binding CpuUsage}" Foreground="#00A8FF"/>
+                        </Grid>
+                        <Grid Margin="0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="76"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="内存使用:" Foreground="{StaticResource TextSecondary}" FontSize="12"/>
+                            <ProgressBar Grid.Column="1" Minimum="0" Maximum="100"
+                                         Value="{Binding MemoryUsage}" Foreground="#10D18A"/>
+                        </Grid>
+                        <TextBlock Text="{Binding NetworkLatencyText}" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,3,0,0"/>
+                        <TextBlock Text="{Binding ConnectedDevicesText}" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,2"/>
+                        <TextBlock Text="{Binding UptimeText}" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,2"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 设备控制 -->
+                <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,8">
+                    <StackPanel>
+                        <TextBlock Text="设备控制" Style="{StaticResource CardTitle}"/>
+                        <ItemsControl ItemsSource="{Binding Controls}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="2"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Content="{Binding Label}"
+                                            Background="{Binding Background}"
+                                            Foreground="White"
+                                            Margin="3" Padding="0,6" BorderThickness="0"
+                                            FontSize="12"
+                                            Command="{Binding Command}"
+                                            IsEnabled="{Binding DataContext.CanControl,
+                                                RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- 参数设置 -->
+                <Border Grid.Row="2" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="参数设置" Style="{StaticResource CardTitle}"/>
+
+                        <TextBlock Text="温度上限 (°C)" Foreground="{StaticResource TextSecondary}" FontSize="12"/>
+                        <Slider Minimum="0" Maximum="150" Value="{Binding TempLimit}" Margin="0,2,0,0"/>
+                        <TextBlock Text="{Binding TempLimit, StringFormat={}{0:0}}"
+                                   Foreground="#00A8FF" FontSize="12" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+
+                        <TextBlock Text="压力上限 (bar)" Foreground="{StaticResource TextSecondary}" FontSize="12"/>
+                        <Slider Minimum="0" Maximum="50" Value="{Binding PressureLimit}" Margin="0,2,0,0"/>
+                        <TextBlock Text="{Binding PressureLimit, StringFormat={}{0:0}}"
+                                   Foreground="#00A8FF" FontSize="12" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+
+                        <TextBlock Text="数据采集间隔 (秒)" Foreground="{StaticResource TextSecondary}" FontSize="12"/>
+                        <Slider Minimum="1" Maximum="60" Value="{Binding PollIntervalSec}" Margin="0,2,0,0"/>
+                        <TextBlock Text="{Binding PollIntervalSec, StringFormat={}{0:0}}"
+                                   Foreground="#00A8FF" FontSize="12" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+                        <Button Content="应用设置" Background="#1E78D6" Foreground="White"
+                                Padding="0,7" BorderThickness="0"
+                                Command="{Binding ApplySettingsCommand}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- 底部栏 -->
+        <Border Grid.Row="2" Background="#0A1420"
+                BorderBrush="{StaticResource CardBorder}"
+                BorderThickness="0,1,0,0" Padding="10,0">
+            <DockPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding FooterStatus}" Foreground="{StaticResource TextSecondary}" FontSize="12"/>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <TextBlock Text="监控中" Foreground="#10D18A" FontSize="12" Margin="0,0,12,0"
+                               Visibility="{Binding IsMonitoring, Converter={StaticResource BoolToVis}}"/>
+                    <TextBlock Text="{Binding DataPointCountText}" Foreground="#00A8FF"
+                               FontSize="12" Margin="0,0,12,0"/>
+                    <TextBlock Text="v1.0.0" Foreground="{StaticResource TextSecondary}" FontSize="12"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

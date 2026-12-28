@@ -1,0 +1,380 @@
+{
+  "devices": [
+    {
+      "id": "pump-1",
+      "name": "主泵1",
+      "mode": "Tcp",
+      "host": "192.168.1.101",
+      "port": 502,
+      "slaveId": 1,
+      "pollIntervalMs": 500,
+      "connectionMode": "Shared",
+      "requestTimeoutMs": 2000,
+      "maxConsecutiveFailures": 5,
+      "tags": [
+        {
+          "id": "temperature",
+          "name": "温度",
+          "kind": "Holding",
+          "address": 0,
+          "dataType": "Float32",
+          "byteOrder": "ABCD",
+          "unit": "°C"
+        },
+        {
+          "id": "pressure",
+          "name": "压力",
+          "kind": "Holding",
+          "address": 2,
+          "dataType": "Float32",
+          "byteOrder": "ABCD",
+          "unit": "bar"
+        },
+        {
+          "id": "flow",
+          "name": "流量",
+          "kind": "Holding",
+          "address": 4,
+          "dataType": "Float32",
+          "byteOrder": "ABCD",
+          "unit": "m³/h"
+        },
+        {
+          "id": "power",
+          "name": "功率",
+          "kind": "Holding",
+          "address": 6,
+          "dataType": "Float32",
+          "byteOrder": "ABCD",
+          "unit": "kW"
+        }
+      ]
+    },
+    {
+      "id": "pump-2",
+      "name": "主泵2",
+      "mode": "Tcp",
+      "host": "192.168.1.102",
+      "port": 502,
+      "slaveId": 1,
+      "pollIntervalMs": 500,
+      "connectionMode": "Shared",
+      "requestTimeoutMs": 2000,
+      "maxConsecutiveFailures": 5,
+      "tags": [
+        {
+          "id": "power",
+          "name": "泵2功率",
+          "kind": "Holding",
+          "address": 0,
+          "dataType": "Float32",
+          "byteOrder": "ABCD",
+          "unit": "kW"
+        }
+      ]
+    },
+    {
+      "id": "backup-pump",
+      "name": "备用泵",
+      "mode": "Tcp",
+      "host": "192.168.1.103",
+      "port": 502,
+      "slaveId": 1,
+      "pollIntervalMs": 1000,
+      "connectionMode": "Shared",
+      "requestTimeoutMs": 2000,
+      "maxConsecutiveFailures": 5,
+      "tags": [
+        {
+          "id": "power",
+          "name": "备用泵功率",
+          "kind": "Holding",
+          "address": 0,
+          "dataType": "Float32",
+          "byteOrder": "ABCD",
+          "unit": "kW"
+        }
+      ]
+    },
+    {
+      "id": "compressor",
+      "name": "压缩机",
+      "mode": "Tcp",
+      "host": "192.168.1.104",
+      "port": 502,
+      "slaveId": 1,
+      "pollIntervalMs": 1000,
+      "connectionMode": "Shared",
+      "requestTimeoutMs": 2000,
+      "maxConsecutiveFailures": 5,
+      "tags": [
+        {
+          "id": "power",
+          "name": "风机功率",
+          "kind": "Holding",
+          "address": 0,
+          "dataType": "Float32",
+          "byteOrder": "ABCD",
+          "unit": "kW"
+        }
+      ]
+    },
+    {
+      "id": "cooling-pump",
+      "name": "冷却泵",
+      "mode": "Tcp",
+      "host": "192.168.1.105",
+      "port": 502,
+      "slaveId": 1,
+      "pollIntervalMs": 1000,
+      "connectionMode": "Shared",
+      "requestTimeoutMs": 2000,
+      "maxConsecutiveFailures": 5,
+      "tags": [
+        {
+          "id": "power",
+          "name": "其他功率",
+          "kind": "Holding",
+          "address": 0,
+          "dataType": "Float32",
+          "byteOrder": "ABCD",
+          "unit": "kW"
+        }
+      ]
+    },
+    {
+      "id": "mixer",
+      "name": "搅拌电机",
+      "mode": "Tcp",
+      "host": "192.168.1.106",
+      "port": 502,
+      "slaveId": 1,
+      "pollIntervalMs": 1000,
+      "connectionMode": "Shared",
+      "requestTimeoutMs": 2000,
+      "maxConsecutiveFailures": 5,
+      "tags": [
+        {
+          "id": "power",
+          "name": "搅拌功率",
+          "kind": "Holding",
+          "address": 0,
+          "dataType": "Float32",
+          "byteOrder": "ABCD",
+          "unit": "kW"
+        }
+      ]
+    },
+    {
+      "id": "valve-6",
+      "name": "控制阀6",
+      "mode": "Tcp",
+      "host": "192.168.1.107",
+      "port": 502,
+      "slaveId": 1,
+      "pollIntervalMs": 1000,
+      "connectionMode": "Shared",
+      "requestTimeoutMs": 2000,
+      "maxConsecutiveFailures": 5,
+      "tags": [
+        {
+          "id": "state",
+          "name": "阀位",
+          "kind": "Coil",
+          "address": 0,
+          "dataType": "Bool"
+        }
+      ]
+    },
+    {
+      "id": "sensor-1",
+      "name": "传感器1",
+      "mode": "Tcp",
+      "host": "192.168.1.108",
+      "port": 502,
+      "slaveId": 1,
+      "pollIntervalMs": 500,
+      "connectionMode": "Shared",
+      "requestTimeoutMs": 2000,
+      "maxConsecutiveFailures": 5,
+      "tags": [
+        {
+          "id": "temperature",
+          "name": "温度",
+          "kind": "Holding",
+          "address": 0,
+          "dataType": "Float32",
+          "byteOrder": "ABCD",
+          "unit": "°C"
+        },
+        {
+          "id": "pressure",
+          "name": "压力",
+          "kind": "Holding",
+          "address": 2,
+          "dataType": "Float32",
+          "byteOrder": "ABCD",
+          "unit": "bar"
+        },
+        {
+          "id": "flow",
+          "name": "流量",
+          "kind": "Holding",
+          "address": 4,
+          "dataType": "Float32",
+          "byteOrder": "ABCD",
+          "unit": "m³/h"
+        }
+      ]
+    }
+  ],
+  "dashboard": {
+    "realtimeTags": [
+      {
+        "label": "温度 (°C)",
+        "deviceId": "pump-1",
+        "tagId": "temperature",
+        "format": "0.0000"
+      },
+      {
+        "label": "压力 (bar)",
+        "deviceId": "pump-1",
+        "tagId": "pressure",
+        "format": "0.0000"
+      },
+      {
+        "label": "流量 (m³/h)",
+        "deviceId": "pump-1",
+        "tagId": "flow",
+        "format": "0.0000"
+      },
+      {
+        "label": "功率 (kW)",
+        "deviceId": "pump-1",
+        "tagId": "power",
+        "format": "0.0000"
+      }
+    ],
+    "trendTags": {
+      "temperatureDevice": "pump-1",
+      "temperatureTag": "temperature",
+      "pressureDevice": "pump-1",
+      "pressureTag": "pressure",
+      "flowDevice": "pump-1",
+      "flowTag": "flow"
+    },
+    "powerSegments": [
+      {
+        "name": "泵1",
+        "deviceId": "pump-1",
+        "tagId": "power",
+        "colorHex": "#00A8FF"
+      },
+      {
+        "name": "泵2",
+        "deviceId": "pump-2",
+        "tagId": "power",
+        "colorHex": "#10D18A"
+      },
+      {
+        "name": "风机",
+        "deviceId": "compressor",
+        "tagId": "power",
+        "colorHex": "#FFA500"
+      },
+      {
+        "name": "其他",
+        "deviceId": "cooling-pump",
+        "tagId": "power",
+        "colorHex": "#8B9AA8"
+      }
+    ],
+    "defaultPollIntervalSec": 5.0,
+    "tempLimit": 80.0,
+    "pressureLimit": 20.0,
+    "tempRuleId": "temp-high",
+    "pressureRuleId": "pressure-high"
+  },
+  "alarmRules": [
+    {
+      "id": "temp-high",
+      "deviceId": "pump-1",
+      "tagId": "temperature",
+      "condition": ">",
+      "threshold": 80.0,
+      "hysteresis": 2.0,
+      "severity": "Warning",
+      "message": "温度超过上限",
+      "onDelayMs": 0,
+      "offDelayMs": 0
+    },
+    {
+      "id": "pressure-high",
+      "deviceId": "pump-1",
+      "tagId": "pressure",
+      "condition": ">",
+      "threshold": 20.0,
+      "hysteresis": 1.0,
+      "severity": "Critical",
+      "message": "压力超过上限",
+      "onDelayMs": 0,
+      "offDelayMs": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "start-pump1",
+      "label": "启动泵1",
+      "deviceId": "pump-1",
+      "kind": "Coil",
+      "address": 10,
+      "value": true,
+      "colorHex": "#10D18A"
+    },
+    {
+      "id": "stop-pump1",
+      "label": "停止泵1",
+      "deviceId": "pump-1",
+      "kind": "Coil",
+      "address": 10,
+      "value": false,
+      "colorHex": "#FF4D4F"
+    },
+    {
+      "id": "start-pump2",
+      "label": "启动泵2",
+      "deviceId": "pump-2",
+      "kind": "Coil",
+      "address": 10,
+      "value": true,
+      "colorHex": "#10D18A"
+    },
+    {
+      "id": "stop-pump2",
+      "label": "停止泵2",
+      "deviceId": "pump-2",
+      "kind": "Coil",
+      "address": 10,
+      "value": false,
+      "colorHex": "#FF4D4F"
+    },
+    {
+      "id": "open-valve",
+      "label": "开启阀门",
+      "deviceId": "valve-6",
+      "kind": "Coil",
+      "address": 0,
+      "value": true,
+      "colorHex": "#FFA500"
+    },
+    {
+      "id": "close-valve",
+      "label": "关闭阀门",
+      "deviceId": "valve-6",
+      "kind": "Coil",
+      "address": 0,
+      "value": false,
+      "colorHex": "#8B9AA8"
+    }
+  ]
+}
